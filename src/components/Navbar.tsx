@@ -1,4 +1,4 @@
-import { Box, Flex, HStack, Heading } from "@chakra-ui/react"
+import { Flex, HStack, Heading } from "@chakra-ui/react"
 
 import { ReactComponent as MountainIcon } from './../mountains-icon.svg';
 
@@ -16,7 +16,7 @@ export default function Navbar() {
 
     >
 
-      <MountainIcon height={48} />
+      <MountainIcon height={48} aria-hidden="true" />
 
       <HStack>
         <Heading pl={4}>Trek Viewer</Heading>

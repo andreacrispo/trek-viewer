@@ -1,0 +1,97 @@
+
+> trek-viewer@0.1.0 start /app
+> react-scripts start
+
+(node:2994) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: 'onAfterSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:2994) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: 'onBeforeSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+Starting the development server...
+
+Compiled with warnings.
+
+[eslint]
+src/hooks/useVideoMap.ts
+  Line 8:40:  'remove3D' is defined but never used  @typescript-eslint/no-unused-vars
+
+src/service/GpxParser.ts
+  Line 45:35:  Expected '!==' and instead saw '!='  eqeqeq
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+WARNING in [eslint]
+src/hooks/useVideoMap.ts
+  Line 8:40:  'remove3D' is defined but never used  @typescript-eslint/no-unused-vars
+
+src/service/GpxParser.ts
+  Line 45:35:  Expected '!==' and instead saw '!='  eqeqeq
+
+webpack compiled with 1 warning
+ERROR in src/App.test.tsx:8:23
+TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+     6 |   render(<App />);
+     7 |   const linkElement = screen.getByText(/learn react/i);
+  >  8 |   expect(linkElement).toBeInTheDocument();
+       |                       ^^^^^^^^^^^^^^^^^
+     9 | });
+    10 |
+
+Compiling...
+Compiled with warnings.
+
+[eslint]
+src/hooks/useVideoMap.ts
+  Line 8:40:  'remove3D' is defined but never used  @typescript-eslint/no-unused-vars
+
+src/service/GpxParser.ts
+  Line 45:35:  Expected '!==' and instead saw '!='  eqeqeq
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+WARNING in [eslint]
+src/hooks/useVideoMap.ts
+  Line 8:40:  'remove3D' is defined but never used  @typescript-eslint/no-unused-vars
+
+src/service/GpxParser.ts
+  Line 45:35:  Expected '!==' and instead saw '!='  eqeqeq
+
+webpack compiled with 1 warning
+ERROR in src/App.test.tsx:8:23
+TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+     6 |   render(<App />);
+     7 |   const linkElement = screen.getByText(/learn react/i);
+  >  8 |   expect(linkElement).toBeInTheDocument();
+       |                       ^^^^^^^^^^^^^^^^^
+     9 | });
+    10 |
+
+Compiling...
+Compiled with warnings.
+
+[eslint]
+src/hooks/useVideoMap.ts
+  Line 8:40:  'remove3D' is defined but never used  @typescript-eslint/no-unused-vars
+
+src/service/GpxParser.ts
+  Line 45:35:  Expected '!==' and instead saw '!='  eqeqeq
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+WARNING in [eslint]
+src/hooks/useVideoMap.ts
+  Line 8:40:  'remove3D' is defined but never used  @typescript-eslint/no-unused-vars
+
+src/service/GpxParser.ts
+  Line 45:35:  Expected '!==' and instead saw '!='  eqeqeq
+
+webpack compiled with 1 warning
+ERROR in src/App.test.tsx:8:23
+TS2339: Property 'toBeInTheDocument' does not exist on type 'JestMatchers<HTMLElement>'.
+     6 |   render(<App />);
+     7 |   const linkElement = screen.getByText(/learn react/i);
+  >  8 |   expect(linkElement).toBeInTheDocument();
+       |                       ^^^^^^^^^^^^^^^^^
+     9 | });
+    10 |
