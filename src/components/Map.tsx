@@ -3,7 +3,13 @@
 import * as mapboxgl from 'mapbox-gl';
 import useMap from '../hooks/useVideoMap';
 
-(mapboxgl as any).accessToken = 'pk.eyJ1IjoiYW5kd2hhdHNvIiwiYSI6ImNsbWM0Y281eTAxdGYza256eTA1YnFzbDcifQ.WMwmxneUuPN2aUjRTpl8LQ';
+const accessToken = process.env.REACT_APP_MAPBOX_ACCESS_TOKEN;
+
+if (!accessToken) {
+  console.error('CRITICAL: REACT_APP_MAPBOX_ACCESS_TOKEN is missing. Map functionality will not work.');
+} else {
+  (mapboxgl as any).accessToken = accessToken;
+}
 
 
 
