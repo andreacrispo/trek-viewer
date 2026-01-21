@@ -33,15 +33,23 @@ const animatePath = async ({
 
     const pathDistance = turf.lineDistance(path);
     let startTime: number;
+    let lastUiUpdate = 0;
 
     const frame = async (currentTime: number) => {
-      if (!startTime)
+      if (startTime === undefined)
         startTime = currentTime;
 
       const animationPhase = (currentTime - startTime) / duration;
 
       // when the duration is complete, resolve the promise and stop iterating
       if (animationPhase > 1) {
+        // Ensure final UI update
+        const lastPoint = path.geometry.coordinates[path.geometry.coordinates.length - 1];
+        const lastLngLat = { lng: lastPoint[0], lat: lastPoint[1] };
+        const lastElevation = Math.floor(map.queryTerrainElevation(lastLngLat, { exaggerated: false }));
+
+        setDistance(pathDistance.toFixed(2));
+        setElevation(lastElevation);
         resolve();
         return;
       }
@@ -62,8 +70,12 @@ const animatePath = async ({
       );
 
 
-      setDistance(currentDistance.toFixed(2));
-      setElevation(elevationFromMap);
+      // Optimize: Update UI only every 100ms to prevent excessive re-renders
+      if (currentTime - lastUiUpdate > 100) {
+        setDistance(currentDistance.toFixed(2));
+        setElevation(elevationFromMap);
+        lastUiUpdate = currentTime;
+      }
 
       // Reduce the visible length of the line by using a line-gradient to cutoff the line
       // animationPhase is a value between 0 and 1 that reprents the progress of the animation
