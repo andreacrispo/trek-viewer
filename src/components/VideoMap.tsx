@@ -3,7 +3,7 @@ import { TrackData } from "../model/TrackData";
 import { Map } from "./Map";
 import Editor from "./Editor";
 import { downloadFile } from "../service/Util";
-import { Button, Center, Flex, Grid, GridItem, Heading, Input, Spacer } from "@chakra-ui/react";
+import { Button, Center, Flex, Grid, GridItem, Heading, Spacer } from "@chakra-ui/react";
 import { ReactComponent as GpxSvg } from './../gpx_map.svg';
 import { GpxParser } from "../service/GpxParser";
 import VideoMapContext from "../context/VideoMapContext";
@@ -60,14 +60,14 @@ export const VideoMap: React.FC = () => {
         <GridItem w='100%' h={"94vh"} className="map-editor" boxShadow='lg'>
           <Flex direction={'column'} height="100%" padding={4}>
             <Editor />
-            <Button backgroundColor={'#677357'} onClick={runVideo} isDisabled={trackData == null}>Play</Button>
+            <Button backgroundColor={'#677357'} color="white" onClick={runVideo} isDisabled={trackData == null}>Play</Button>
             <Spacer />
-            {trackData && <Button backgroundColor={'#677357'} onClick={downloadVideo}
+            {trackData && <Button backgroundColor={'#677357'} color="white" onClick={downloadVideo}
               isLoading={videoBlob == null}
               isDisabled={trackData == null}
               loadingText='Processing video'
             >
-              Downlod Video
+              Download Video
             </Button>}
           </Flex>
 
@@ -82,9 +82,15 @@ export const VideoMap: React.FC = () => {
         {!trackData &&
           <Center className="map-file-selection" >
             <Flex flexDirection={'column'}>
-              <Heading>Upload a GPX file</Heading>
-              <GpxSvg height={400} width={400}></GpxSvg>
-              <input type='file' id='gpxUploadFile' onChange={handleFileChange} accept=".gpx" />
+              <Heading id="upload-gpx-heading">Upload a GPX file</Heading>
+              <GpxSvg height={400} width={400} aria-hidden="true" />
+              <input
+                type='file'
+                id='gpxUploadFile'
+                onChange={handleFileChange}
+                accept=".gpx"
+                aria-labelledby="upload-gpx-heading"
+              />
             </Flex>
           </Center>
         }
